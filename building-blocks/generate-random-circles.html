@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Circles Generator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            width: 100%;
+            height: inherit;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            text-align: center;
+        }
+
+        button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            /* z-index: 10; */
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body>
+    <button>UPDATE CIRCLE GENERATION </button>
+
+    <canvas></canvas>
+
+    <script>
+        const button = document.querySelector("button");
+        const canvas = document.querySelector("canvas");
+        const ctx = canvas.getContext("2d");
+
+        let WIDTH = document.documentElement.clientWidth;
+        let HEIGHT = document.documentElement.clientHeight;
+
+        canvas.width = WIDTH;
+        canvas.height = HEIGHT;
+
+        button.addEventListener("click", draw)
+
+        // Function Declarations
+        function random(num) {
+            return Math.floor(Math.random() * num);
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, WIDTH, HEIGHT);
+            for (let i = 0; i < 100; i++) {
+                const x = random(WIDTH);
+                const y = random(HEIGHT);
+                const radius = random(50);
+                const r = random(256);
+                const g = random(256);
+                const b = random(256);
+
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+                ctx.fill();
+            }
+        }
+    </script>
+    
+</body>
+</html>
